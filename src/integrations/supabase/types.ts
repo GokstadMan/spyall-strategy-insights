@@ -23,6 +23,7 @@ export type Database = {
           shared_with_email: string
           shared_with_user_id: string | null
         }
+        ComputedFields: never
         Insert: {
           created_at?: string
           id?: string
@@ -51,15 +52,16 @@ export type Database = {
       }
       reports: {
         Row: {
-          analysis_output: Json
+          analysis_output: NonNullable<Json>
           competitor_name: string
           competitor_url: string
           created_at: string
           id: string
           user_id: string
         }
+        ComputedFields: never
         Insert: {
-          analysis_output?: Json
+          analysis_output?: NonNullable<Json>
           competitor_name?: string
           competitor_url: string
           created_at?: string
@@ -67,7 +69,7 @@ export type Database = {
           user_id: string
         }
         Update: {
-          analysis_output?: Json
+          analysis_output?: NonNullable<Json>
           competitor_name?: string
           competitor_url?: string
           created_at?: string
@@ -83,6 +85,7 @@ export type Database = {
           stripe_session_id: string
           user_id: string
         }
+        ComputedFields: never
         Insert: {
           created_at?: string
           id?: string
