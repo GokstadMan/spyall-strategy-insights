@@ -7,6 +7,7 @@ import spyMark from "@/assets/spyall-mark.png";
 import { supabase } from "@/integrations/supabase/client";
 import { useAuth } from "@/hooks/useAuth";
 import { toast } from "sonner";
+import { ThemeToggle } from "@/components/ThemeToggle";
 
 export const SpyNavbar = () => {
   const { user } = useAuth();
@@ -35,6 +36,8 @@ export const SpyNavbar = () => {
           </span>
         </Link>
 
+        <div className="flex items-center gap-1 md:gap-2">
+        <ThemeToggle />
         {/* Desktop nav */}
         <div className="hidden md:flex items-center gap-3">
           {user ? (
@@ -149,6 +152,7 @@ export const SpyNavbar = () => {
               </nav>
             </SheetContent>
           </Sheet>
+        </div>
         </div>
       </div>
     </nav>
