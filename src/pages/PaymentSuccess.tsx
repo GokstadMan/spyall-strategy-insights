@@ -1,3 +1,4 @@
+import { useLanguage } from "@/hooks/useLanguage";
 import { useState, useEffect } from "react";
 import { Link } from "react-router-dom";
 import { Button } from "@/components/ui/button";
@@ -8,6 +9,7 @@ import { CheckCircle, Loader2, RefreshCw, AlertCircle } from "lucide-react";
 import { motion } from "framer-motion";
 
 const PaymentSuccess = () => {
+  const { t } = useLanguage();
   const { user } = useAuth();
   const [verifying, setVerifying] = useState(false);
   const [verified, setVerified] = useState(false);
@@ -23,10 +25,10 @@ const PaymentSuccess = () => {
       if (data?.verified) {
         setVerified(true);
       } else {
-        setError(data?.reason || "Payment not found yet. It may take a moment to process.");
+        setError(data?.reason || t("Payment not found yet. It may take a moment to process."));
       }
     } catch (err: any) {
-      setError(err.message || "Verification failed");
+      setError(err.message || t("Verification failed"));
     } finally {
       setVerifying(false);
     }
@@ -50,12 +52,10 @@ const PaymentSuccess = () => {
               <div className="w-16 h-16 rounded-full bg-accent/20 flex items-center justify-center mx-auto mb-6">
                 <CheckCircle className="w-8 h-8 text-accent" />
               </div>
-              <h1 className="font-display text-3xl font-bold text-foreground mb-3">Payment Verified!</h1>
-              <p className="text-muted-foreground mb-8">
-                You now have unlimited access to SpyAll competitor analysis reports.
-              </p>
+              <h1 className="font-display text-3xl font-bold text-foreground mb-3">{t("Payment Verified!")}</h1>
+              <p className="text-muted-foreground mb-8">{t("You now have unlimited access to SpyAll competitor analysis reports.")}</p>
               <Button asChild size="lg">
-                <Link to="/analyze">Start Analyzing</Link>
+                <Link to="/analyze">{t("Start Analyzing")}</Link>
               </Button>
             </>
           ) : (
@@ -68,16 +68,14 @@ const PaymentSuccess = () => {
                 )}
               </div>
               <h1 className="font-display text-3xl font-bold text-foreground mb-3">
-                {verifying ? "Verifying Payment..." : "Verifying Your Payment"}
+                {verifying ? t("Verifying Payment...") : t("Verifying Your Payment")}
               </h1>
               <p className="text-muted-foreground mb-6">
-                {error || "Checking your payment status with Stripe..."}
+                {error || t("Checking your payment status with Stripe...")}
               </p>
               {!verifying && (
                 <Button onClick={verifyPayment} variant="outline" size="lg">
-                  <RefreshCw className="w-4 h-4 mr-2" />
-                  Try Again
-                </Button>
+                  <RefreshCw className="w-4 h-4 mr-2" />{t("Try Again")}</Button>
               )}
             </>
           )}

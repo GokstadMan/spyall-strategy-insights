@@ -1,3 +1,4 @@
+import { useLanguage } from "@/hooks/useLanguage";
 import { useState } from "react";
 import { Link, useNavigate } from "react-router-dom";
 import { Button } from "@/components/ui/button";
@@ -9,6 +10,7 @@ import { toast } from "sonner";
 import { Eye } from "lucide-react";
 
 const Signup = () => {
+  const { t } = useLanguage();
   const [email, setEmail] = useState("");
   const [password, setPassword] = useState("");
   const [loading, setLoading] = useState(false);
@@ -25,7 +27,7 @@ const Signup = () => {
     if (error) {
       toast.error(error.message);
     } else {
-      toast.success("Account created! Check your email to confirm.");
+      toast.success(t("Account created! Check your email to confirm."));
       navigate("/dashboard");
     }
     setLoading(false);
@@ -40,27 +42,26 @@ const Signup = () => {
             <div className="w-12 h-12 rounded-xl bg-primary flex items-center justify-center mx-auto mb-4">
               <Eye className="w-6 h-6 text-primary-foreground" />
             </div>
-            <h1 className="font-display text-2xl font-bold text-foreground">Create your account</h1>
-            <p className="text-muted-foreground text-sm mt-1">Start analyzing competitors in seconds</p>
+            <h1 className="font-display text-2xl font-bold text-foreground">{t("Create your account")}</h1>
+            <p className="text-muted-foreground text-sm mt-1">{t("Start analyzing competitors in seconds")}</p>
           </div>
 
           <form onSubmit={handleSignup} className="space-y-4">
             <div>
-              <Label htmlFor="email">Email</Label>
+              <Label htmlFor="email">{t("Email")}</Label>
               <Input id="email" type="email" value={email} onChange={e => setEmail(e.target.value)} required className="mt-1" />
             </div>
             <div>
-              <Label htmlFor="password">Password</Label>
+              <Label htmlFor="password">{t("Password")}</Label>
               <Input id="password" type="password" value={password} onChange={e => setPassword(e.target.value)} required minLength={6} className="mt-1" />
             </div>
             <Button type="submit" className="w-full" disabled={loading}>
-              {loading ? "Creating account..." : "Sign up"}
+              {loading ? t("Creating account...") : t("Sign up")}
             </Button>
           </form>
 
-          <p className="text-center text-sm text-muted-foreground mt-6">
-            Already have an account?{" "}
-            <Link to="/login" className="text-accent hover:underline font-medium">Log in</Link>
+          <p className="text-center text-sm text-muted-foreground mt-6">{t("Already have an account?")}{" "}
+            <Link to="/login" className="text-accent hover:underline font-medium">{t("Log in")}</Link>
           </p>
         </div>
       </div>

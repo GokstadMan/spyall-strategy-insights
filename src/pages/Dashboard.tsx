@@ -1,3 +1,4 @@
+import { useLanguage } from "@/hooks/useLanguage";
 import { useEffect, useState } from "react";
 import { Link, useNavigate } from "react-router-dom";
 import { Button } from "@/components/ui/button";
@@ -18,6 +19,7 @@ type Report = {
 };
 
 const Dashboard = () => {
+  const { t, locale } = useLanguage();
   const { user, loading: authLoading } = useAuth();
   const navigate = useNavigate();
   const [reports, setReports] = useState<Report[]>([]);
@@ -67,10 +69,10 @@ const Dashboard = () => {
     e.stopPropagation();
     const { error } = await supabase.from("reports").delete().eq("id", reportId);
     if (error) {
-      toast.error("Failed to delete report");
+      toast.error(t("Failed to delete report"));
     } else {
       setReports((prev) => prev.filter((r) => r.id !== reportId));
-      toast.success("Report deleted");
+      toast.success(t("Report deleted"));
     }
   };
 
@@ -82,14 +84,12 @@ const Dashboard = () => {
       <div className="container mx-auto px-4 py-6 sm:py-10">
         <div className="flex flex-col sm:flex-row sm:items-center sm:justify-between gap-4 mb-6 sm:mb-8">
           <div>
-            <h1 className="font-display text-2xl sm:text-3xl font-bold text-foreground">Dashboard</h1>
-            <p className="text-sm text-muted-foreground mt-1">Your competitive intelligence reports</p>
+            <h1 className="font-display text-2xl sm:text-3xl font-bold text-foreground">{t("Dashboard")}</h1>
+            <p className="text-sm text-muted-foreground mt-1">{t("Your competitive intelligence reports")}</p>
           </div>
           <Button asChild className="h-11 sm:h-10 w-full sm:w-auto">
             <Link to="/analyze">
-              <Plus className="w-4 h-4 mr-2" />
-              New Analysis
-            </Link>
+              <Plus className="w-4 h-4 mr-2" />{t("New Analysis")}</Link>
           </Button>
         </div>
 
@@ -106,8 +106,8 @@ const Dashboard = () => {
                     <Sparkles className="w-4 h-4 text-accent" />
                   </div>
                   <div>
-                    <p className="text-sm font-semibold text-foreground">Unlimited access</p>
-                    <p className="text-xs text-muted-foreground">Run as many competitor reports as you want.</p>
+                    <p className="text-sm font-semibold text-foreground">{t("Unlimited access")}</p>
+                    <p className="text-xs text-muted-foreground">{t("Run as many competitor reports as you want.")}</p>
                   </div>
                 </div>
               </div>
@@ -120,16 +120,14 @@ const Dashboard = () => {
                   <div>
                     <p className="text-sm font-semibold text-foreground">
                       {reportsRemaining === null
-                        ? "Free plan"
-                        : `${reportsRemaining} of 2 free report${reportsRemaining === 1 ? "" : "s"} remaining`}
+                        ? t("Free plan")
+                        : t(reportsRemaining === 1 ? "{count} of 2 free report remaining" : "{count} of 2 free reports remaining", { count: reportsRemaining })}
                     </p>
-                    <p className="text-xs text-muted-foreground">
-                      Unlock unlimited reports for a one-time $12.99.
-                    </p>
+                    <p className="text-xs text-muted-foreground">{t("Unlock unlimited reports for a one-time $12.99.")}</p>
                   </div>
                 </div>
                 <Button asChild size="sm" variant={reportsRemaining === 0 ? "default" : "outline"}>
-                  <Link to="/upgrade">Upgrade</Link>
+                  <Link to="/upgrade">{t("Upgrade")}</Link>
                 </Button>
               </div>
             )}
@@ -149,13 +147,11 @@ const Dashboard = () => {
             className="text-center py-20"
           >
             <Globe className="w-12 h-12 text-muted-foreground mx-auto mb-4" />
-            <h2 className="font-display text-xl font-semibold text-foreground mb-2">No reports yet</h2>
-            <p className="text-muted-foreground mb-6">Analyze your first competitor to get started</p>
+            <h2 className="font-display text-xl font-semibold text-foreground mb-2">{t("No reports yet")}</h2>
+            <p className="text-muted-foreground mb-6">{t("Analyze your first competitor to get started")}</p>
             <Button asChild>
               <Link to="/analyze">
-                <Plus className="w-4 h-4 mr-2" />
-                Run First Analysis
-              </Link>
+                <Plus className="w-4 h-4 mr-2" />{t("Run First Analysis")}</Link>
             </Button>
           </motion.div>
         ) : (
@@ -174,7 +170,7 @@ const Dashboard = () => {
                   <div className="flex items-start justify-between">
                     <div className="min-w-0">
                       <h3 className="font-display font-semibold text-foreground truncate group-hover:text-accent transition-colors">
-                        {report.competitor_name || "Unknown"}
+                        {report.competitor_name || t("Unknown")}
                       </h3>
                       <p className="text-sm text-muted-foreground truncate mt-1">{report.competitor_url}</p>
                     </div>
@@ -183,23 +179,19 @@ const Dashboard = () => {
                         <AlertDialogTrigger asChild>
                           <button
                             className="p-1 rounded hover:bg-destructive/20 text-muted-foreground hover:text-destructive transition-colors shrink-0 ml-2 mt-0.5"
-                            title="Delete report"
+                            title={t("Delete report")}
                           >
                             <Trash2 className="w-4 h-4" />
                           </button>
                         </AlertDialogTrigger>
                         <AlertDialogContent>
                           <AlertDialogHeader>
-                            <AlertDialogTitle>Are you really sure?</AlertDialogTitle>
-                            <AlertDialogDescription>
-                              This will permanently delete the report for {report.competitor_name || report.competitor_url}. This action cannot be undone.
-                            </AlertDialogDescription>
+                            <AlertDialogTitle>{t("Are you really sure?")}</AlertDialogTitle>
+                            <AlertDialogDescription>{t("This will permanently delete the report for {name}. This action cannot be undone.", { name: report.competitor_name || report.competitor_url })}</AlertDialogDescription>
                           </AlertDialogHeader>
                           <AlertDialogFooter>
-                            <AlertDialogCancel>Cancel</AlertDialogCancel>
-                            <AlertDialogAction onClick={(e) => handleDelete(e, report.id)}>
-                              Delete
-                            </AlertDialogAction>
+                            <AlertDialogCancel>{t("Cancel")}</AlertDialogCancel>
+                            <AlertDialogAction onClick={(e) => handleDelete(e, report.id)}>{t("Delete")}</AlertDialogAction>
                           </AlertDialogFooter>
                         </AlertDialogContent>
                       </AlertDialog>
@@ -207,7 +199,7 @@ const Dashboard = () => {
                   </div>
                   <div className="flex items-center gap-1.5 mt-4 text-xs text-muted-foreground">
                     <Calendar className="w-3.5 h-3.5" />
-                    {new Date(report.created_at).toLocaleDateString()}
+                    {new Date(report.created_at).toLocaleDateString(locale)}
                   </div>
                 </Link>
               </motion.div>

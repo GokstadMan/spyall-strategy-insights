@@ -1,12 +1,14 @@
+import { useLanguage } from "@/hooks/useLanguage";
 import { Moon, Sun } from "lucide-react";
 import { useTheme } from "next-themes";
 import { Button } from "@/components/ui/button";
 import { Tooltip, TooltipContent, TooltipTrigger } from "@/components/ui/tooltip";
 
 export const ThemeToggle = () => {
+  const { t } = useLanguage();
   const { resolvedTheme, setTheme } = useTheme();
   const isDark = resolvedTheme === "dark";
-  const label = isDark ? "Switch to light mode" : "Switch to dark mode";
+  const label = isDark ? t("Switch to light mode") : t("Switch to dark mode");
 
   return (
     <Tooltip>

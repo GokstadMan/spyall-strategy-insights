@@ -1,3 +1,4 @@
+import { useLanguage } from "@/hooks/useLanguage";
 import { useState, useEffect } from "react";
 import { useNavigate } from "react-router-dom";
 import { Button } from "@/components/ui/button";
@@ -20,17 +21,18 @@ import { motion } from "framer-motion";
 import { useAuth } from "@/hooks/useAuth";
 
 const Landing = () => {
+  const { t } = useLanguage();
   const [url, setUrl] = useState("");
   const navigate = useNavigate();
   const { user } = useAuth();
 
   // Cycling intel preview lines for the scanner panel
   const intelLines = [
-    { label: "TARGET", value: "linear.app" },
-    { label: "ICP", value: "Mid-market product teams" },
-    { label: "PRICING", value: "$8 / user / month · Free tier" },
-    { label: "POSITIONING", value: "Speed-obsessed issue tracker" },
-    { label: "WEAKNESS", value: "Limited reporting depth" },
+    { label: t("TARGET"), value: "linear.app" },
+    { label: t("ICP"), value: t("Mid-market product teams") },
+    { label: t("PRICING"), value: t("$8 / user / month · Free tier") },
+    { label: t("POSITIONING"), value: t("Speed-obsessed issue tracker") },
+    { label: t("WEAKNESS"), value: t("Limited reporting depth") },
   ];
   const [revealed, setRevealed] = useState(0);
   useEffect(() => {
@@ -52,28 +54,28 @@ const Landing = () => {
   const steps = [
     {
       icon: Search,
-      title: "Drop a URL",
-      desc: "Paste any SaaS competitor's homepage. No setup, no scraping configs.",
+      title: t("Drop a URL"),
+      desc: t("Paste any SaaS competitor's homepage. No setup, no scraping configs."),
     },
     {
       icon: Radar,
-      title: "We scan silently",
-      desc: "Our agent fetches their site and decodes positioning, pricing and ICP.",
+      title: t("We scan silently"),
+      desc: t("Our agent fetches their site and decodes positioning, pricing and ICP."),
     },
     {
       icon: Sparkles,
-      title: "Get the report",
-      desc: "A full intel brief in seconds — exportable, shareable, actionable.",
+      title: t("Get the report"),
+      desc: t("A full intel brief in seconds — exportable, shareable, actionable."),
     },
   ];
 
   const features = [
-    { icon: Target, title: "ICP Detection", desc: "Pinpoint who they actually sell to — segment, role, and use case." },
-    { icon: LineChart, title: "Pricing Teardown", desc: "Plans, anchors, and the psychology behind their pricing page." },
-    { icon: Shield, title: "Positioning Map", desc: "How they frame value, what they avoid, and where they're vulnerable." },
-    { icon: Zap, title: "Seconds, not days", desc: "Skip the spreadsheets. Get a full brief before your coffee cools." },
-    { icon: Lock, title: "Private by default", desc: "Your reports stay yours. Share with one teammate or no one." },
-    { icon: Activity, title: "Always fresh", desc: "Re-run any report to catch pivots, price changes and new launches." },
+    { icon: Target, title: t("ICP Detection"), desc: t("Pinpoint who they actually sell to — segment, role, and use case.") },
+    { icon: LineChart, title: t("Pricing Teardown"), desc: t("Plans, anchors, and the psychology behind their pricing page.") },
+    { icon: Shield, title: t("Positioning Map"), desc: t("How they frame value, what they avoid, and where they're vulnerable.") },
+    { icon: Zap, title: t("Seconds, not days"), desc: t("Skip the spreadsheets. Get a full brief before your coffee cools.") },
+    { icon: Lock, title: t("Private by default"), desc: t("Your reports stay yours. Share with one teammate or no one.") },
+    { icon: Activity, title: t("Always fresh"), desc: t("Re-run any report to catch pivots, price changes and new launches.") },
   ];
 
   return (
@@ -114,27 +116,20 @@ const Landing = () => {
                   <span className="animate-ping absolute inline-flex h-full w-full rounded-full bg-accent opacity-75" />
                   <span className="relative inline-flex rounded-full h-2 w-2 bg-accent" />
                 </span>
-                <span className="text-xs sm:text-sm font-medium text-accent">
-                  Live competitive intelligence
-                </span>
+                <span className="text-xs sm:text-sm font-medium text-accent">{t("Live competitive intelligence")}</span>
               </div>
 
               <h1
                 className="font-display text-4xl sm:text-5xl lg:text-6xl xl:text-7xl font-bold tracking-tight leading-[1.05] mb-6"
                 style={{ color: "hsl(0 0% 96%)" }}
-              >
-                Know your competitor{" "}
-                <span className="text-gradient-spy">before lunch.</span>
+              >{t("Know your competitor")}{" "}
+                <span className="text-gradient-spy">{t("before lunch.")}</span>
               </h1>
 
               <p
                 className="text-base sm:text-lg lg:text-xl mb-8 max-w-xl mx-auto lg:mx-0"
                 style={{ color: "hsl(220 12% 70%)" }}
-              >
-                Paste a URL. SpyAll quietly decodes their ICP, pricing,
-                positioning and weak spots — and hands you a full report in
-                seconds.
-              </p>
+              >{t("Paste a URL. SpyAll quietly decodes their ICP, pricing, positioning and weak spots — and hands you a full report in seconds.")}</p>
 
               <div className="flex flex-col sm:flex-row gap-3 max-w-xl mx-auto lg:mx-0">
                 <Input
@@ -150,9 +145,7 @@ const Landing = () => {
                   onClick={handleAnalyze}
                   size="lg"
                   className="h-12 px-7 bg-accent text-accent-foreground hover:bg-accent/90 font-semibold shrink-0 shadow-[0_0_30px_-8px_hsl(var(--accent))]"
-                >
-                  Run Intel
-                  <ArrowRight className="w-4 h-4 ml-2" />
+                >{t("Run Intel")}<ArrowRight className="w-4 h-4 ml-2" />
                 </Button>
               </div>
 
@@ -161,10 +154,9 @@ const Landing = () => {
                 style={{ color: "hsl(220 10% 60%)" }}
               >
                 <span className="flex items-center gap-1.5">
-                  <Lock className="w-3.5 h-3.5" /> Private reports
-                </span>
+                  <Lock className="w-3.5 h-3.5" />{t("Private reports")}</span>
                 <span className="w-1 h-1 rounded-full bg-current opacity-40" />
-                <span>2 free analyses · no card</span>
+                <span>{t("2 free analyses · no card")}</span>
               </div>
             </motion.div>
 
@@ -193,9 +185,7 @@ const Landing = () => {
                     <span className="w-2.5 h-2.5 rounded-full bg-yellow-500/70" />
                     <span className="w-2.5 h-2.5 rounded-full bg-accent/70" />
                   </div>
-                  <span className="text-[11px] font-mono tracking-wider text-accent/80">
-                    SPYALL · LIVE
-                  </span>
+                  <span className="text-[11px] font-mono tracking-wider text-accent/80">{t("SPYALL · LIVE")}</span>
                   <Eye className="w-3.5 h-3.5 text-accent/60" />
                 </div>
 
@@ -220,7 +210,7 @@ const Landing = () => {
                     style={{ color: "hsl(220 14% 65%)" }}
                   >
                     <span className="text-accent">$</span>
-                    <span>spyall scan linear.app</span>
+                    <span>{t("spyall scan linear.app")}</span>
                   </div>
                   {intelLines.map((line, i) =>
                     i < revealed ? (
@@ -248,9 +238,7 @@ const Landing = () => {
                         animate={{ opacity: [0.3, 1, 0.3] }}
                         transition={{ duration: 1.2, repeat: Infinity }}
                         className="w-1.5 h-1.5 rounded-full bg-accent"
-                      />
-                      decoding…
-                    </div>
+                      />{t("decoding…")}</div>
                   )}
                   {revealed >= intelLines.length && (
                     <motion.div
@@ -258,9 +246,7 @@ const Landing = () => {
                       animate={{ opacity: 1 }}
                       className="pt-2 text-accent flex items-center gap-2"
                     >
-                      <Sparkles className="w-3.5 h-3.5" />
-                      Report ready · 5 sections · 1.8s
-                    </motion.div>
+                      <Sparkles className="w-3.5 h-3.5" />{t("Report ready · 5 sections · 1.8s")}</motion.div>
                   )}
                 </div>
               </div>
@@ -282,12 +268,8 @@ const Landing = () => {
       {/* HOW IT WORKS */}
       <section className="container mx-auto px-4 py-16 sm:py-24">
         <div className="max-w-2xl mx-auto text-center mb-12 sm:mb-16">
-          <p className="text-xs font-mono tracking-[0.2em] text-accent uppercase mb-3">
-            How it works
-          </p>
-          <h2 className="font-display text-3xl sm:text-4xl font-bold text-foreground tracking-tight">
-            From URL to intel in three quiet steps.
-          </h2>
+          <p className="text-xs font-mono tracking-[0.2em] text-accent uppercase mb-3">{t("How it works")}</p>
+          <h2 className="font-display text-3xl sm:text-4xl font-bold text-foreground tracking-tight">{t("From URL to intel in three quiet steps.")}</h2>
         </div>
 
         <div className="grid md:grid-cols-3 gap-5 max-w-5xl mx-auto relative">
@@ -322,12 +304,8 @@ const Landing = () => {
       {/* FEATURES */}
       <section className="container mx-auto px-4 pb-16 sm:pb-24">
         <div className="max-w-2xl mx-auto text-center mb-12">
-          <p className="text-xs font-mono tracking-[0.2em] text-accent uppercase mb-3">
-            What you get
-          </p>
-          <h2 className="font-display text-3xl sm:text-4xl font-bold text-foreground tracking-tight">
-            A full intel brief, not a glorified scrape.
-          </h2>
+          <p className="text-xs font-mono tracking-[0.2em] text-accent uppercase mb-3">{t("What you get")}</p>
+          <h2 className="font-display text-3xl sm:text-4xl font-bold text-foreground tracking-tight">{t("A full intel brief, not a glorified scrape.")}</h2>
         </div>
 
         <div className="grid sm:grid-cols-2 lg:grid-cols-3 gap-4 sm:gap-5 max-w-6xl mx-auto">
@@ -379,23 +357,18 @@ const Landing = () => {
             <h2
               className="font-display text-3xl sm:text-4xl lg:text-5xl font-bold tracking-tight mb-4"
               style={{ color: "hsl(0 0% 96%)" }}
-            >
-              Your next move starts with{" "}
-              <span className="text-gradient-spy">one URL.</span>
+            >{t("Your next move starts with")}{" "}
+              <span className="text-gradient-spy">{t("one URL.")}</span>
             </h2>
             <p
               className="text-base sm:text-lg mb-8 max-w-xl mx-auto"
               style={{ color: "hsl(220 12% 70%)" }}
-            >
-              Two free reports. No credit card. Unlock unlimited for $12.99 once.
-            </p>
+            >{t("Two free reports. No credit card. Unlock unlimited for $12.99 once.")}</p>
             <Button
               size="lg"
               onClick={() => navigate(user ? "/analyze" : "/signup")}
               className="h-12 px-8 bg-accent text-accent-foreground hover:bg-accent/90 font-semibold shadow-[0_0_40px_-8px_hsl(var(--accent))]"
-            >
-              Start spying free
-              <ArrowRight className="w-4 h-4 ml-2" />
+            >{t("Start spying free")}<ArrowRight className="w-4 h-4 ml-2" />
             </Button>
           </div>
         </motion.div>

@@ -1,3 +1,4 @@
+import { useLanguage } from "@/hooks/useLanguage";
 import { useEffect, useState } from "react";
 import { useParams, useNavigate } from "react-router-dom";
 import { SpyNavbar } from "@/components/SpyNavbar";
@@ -64,6 +65,7 @@ const Tag = ({ children }: { children: string }) => (
 );
 
 const Report = () => {
+  const { t, locale } = useLanguage();
   const { id } = useParams();
   const { user, loading: authLoading } = useAuth();
   const navigate = useNavigate();
@@ -191,42 +193,42 @@ const Report = () => {
     doc.setFontSize(9);
     doc.setFont("helvetica", "normal");
     doc.setTextColor(180, 200, 220);
-    doc.text(`${report.competitor_url}  •  ${new Date(report.created_at).toLocaleDateString()}`, margin, 36);
+    doc.text(`${report.competitor_url}  •  ${new Date(report.created_at).toLocaleDateString(locale)}`, margin, 36);
     y = 50;
 
     // Company Overview
-    drawSectionHeader("Company Overview");
+    drawSectionHeader(t("Company Overview"));
     addValue(a.companyOverview.description);
-    addInfoRow("Category", a.companyOverview.category);
-    addInfoRow("Target Market", a.companyOverview.targetMarket);
-    addInfoRow("Business Model", a.companyOverview.businessModel);
+    addInfoRow(t("Category"), a.companyOverview.category);
+    addInfoRow(t("Target Market"), a.companyOverview.targetMarket);
+    addInfoRow(t("Business Model"), a.companyOverview.businessModel);
 
     // ICP
-    drawSectionHeader("Ideal Customer Profile");
-    addInfoRow("Company Size", a.icp.companySize);
-    addInfoRow("Target Industry", a.icp.targetIndustry);
-    addInfoRow("User Persona", a.icp.userPersona);
-    addLabel("Use Cases");
+    drawSectionHeader(t("Ideal Customer Profile"));
+    addInfoRow(t("Company Size"), a.icp.companySize);
+    addInfoRow(t("Target Industry"), a.icp.targetIndustry);
+    addInfoRow(t("User Persona"), a.icp.userPersona);
+    addLabel(t("Use Cases"));
     addTags(a.icp.useCases);
 
     // Product Offering
-    drawSectionHeader("Product Offering");
-    addLabel("Key Features");
+    drawSectionHeader(t("Product Offering"));
+    addLabel(t("Key Features"));
     addTags(a.productOffering.features);
     if (a.productOffering.modules?.length > 0) {
-      addLabel("Modules");
+      addLabel(t("Modules"));
       addTags(a.productOffering.modules);
     }
-    addLabel("Value Propositions");
+    addLabel(t("Value Propositions"));
     a.productOffering.valuePropositions.forEach(vp => addBullet(vp));
 
     // Pricing Strategy
-    drawSectionHeader("Pricing Strategy");
-    addInfoRow("Pricing Model", a.pricingStrategy.model);
-    addInfoRow("Free Plan", a.pricingStrategy.freePlan);
-    addInfoRow("Enterprise", a.pricingStrategy.enterprise);
+    drawSectionHeader(t("Pricing Strategy"));
+    addInfoRow(t("Pricing Model"), a.pricingStrategy.model);
+    addInfoRow(t("Free Plan"), a.pricingStrategy.freePlan);
+    addInfoRow(t("Enterprise"), a.pricingStrategy.enterprise);
     if (a.pricingStrategy.tiers?.length > 0) {
-      addLabel("Tiers");
+      addLabel(t("Tiers"));
       addTags(a.pricingStrategy.tiers);
     }
     if (a.pricingStrategy.note) {
@@ -240,38 +242,38 @@ const Report = () => {
     }
 
     // Messaging & Positioning
-    drawSectionHeader("Messaging & Positioning");
-    addInfoRow("Headline", a.messaging.headline);
-    addInfoRow("Core Value Proposition", a.messaging.valueProposition);
-    addInfoRow("Positioning", a.messaging.positioning);
+    drawSectionHeader(t("Messaging & Positioning"));
+    addInfoRow(t("Headline"), a.messaging.headline);
+    addInfoRow(t("Core Value Proposition"), a.messaging.valueProposition);
+    addInfoRow(t("Positioning"), a.messaging.positioning);
 
     // Strengths
-    drawSectionHeader("Strengths");
+    drawSectionHeader(t("Strengths"));
     a.strengths.forEach(s => addBullet(s, "✓"));
 
     // Weaknesses
-    drawSectionHeader("Weaknesses");
+    drawSectionHeader(t("Weaknesses"));
     a.weaknesses.forEach(w => addBullet(w, "✗"));
 
     // Strategic Insights
-    drawSectionHeader("Strategic Insights");
+    drawSectionHeader(t("Strategic Insights"));
     a.strategicInsights.forEach((s, i) => addBullet(s, `${i + 1}.`));
 
     const ds = a.deepScan;
     if (ds && (ds.pricingLimits?.length || ds.hiddenCosts?.length || ds.integrations?.length)) {
-      drawSectionHeader("Deep Scan: Pricing & Features");
-      if (ds.pagesScanned?.length) addInfoRow("Pages Scanned", ds.pagesScanned.map(p => p === "home" ? "Homepage" : `/${p}`).join(", "));
-      if (ds.pricingLimits?.length) { addLabel("Plan Limits"); ds.pricingLimits.forEach(x => addBullet(x)); }
-      if (ds.hiddenCosts?.length) { addLabel("Hidden Costs"); ds.hiddenCosts.forEach(x => addBullet(x)); }
-      if (ds.integrations?.length) { addLabel("Integrations"); addTags(ds.integrations); }
+      drawSectionHeader(t("Deep Scan: Pricing & Features"));
+      if (ds.pagesScanned?.length) addInfoRow(t("Pages Scanned"), ds.pagesScanned.map(p => p === "home" ? t("Homepage") : `/${p}`).join(", "));
+      if (ds.pricingLimits?.length) { addLabel(t("Plan Limits")); ds.pricingLimits.forEach(x => addBullet(x)); }
+      if (ds.hiddenCosts?.length) { addLabel(t("Hidden Costs")); ds.hiddenCosts.forEach(x => addBullet(x)); }
+      if (ds.integrations?.length) { addLabel(t("Integrations")); addTags(ds.integrations); }
     }
     const bc = a.battlecard;
     if (bc) {
-      drawSectionHeader(`Sales Battlecard: Selling Against ${report.competitor_name}`);
-      if (bc.howToWin?.length) { addLabel("How to Win"); bc.howToWin.forEach(x => addBullet(x, "→")); }
-      if (bc.objections?.length) { addLabel("Objection Handling"); bc.objections.forEach(o => { addValue(`"${o.objection}"`); addBullet(o.response, "→"); }); }
-      if (bc.landmines?.length) { addLabel("Landmines to Plant"); bc.landmines.forEach(x => addBullet(x)); }
-      if (bc.talkingPoints?.length) { addLabel("Quick Talking Points"); bc.talkingPoints.forEach(x => addBullet(x)); }
+      drawSectionHeader(t("Sales Battlecard: Selling Against {name}", { name: report.competitor_name }));
+      if (bc.howToWin?.length) { addLabel(t("How to Win")); bc.howToWin.forEach(x => addBullet(x, "→")); }
+      if (bc.objections?.length) { addLabel(t("Objection Handling")); bc.objections.forEach(o => { addValue(`"${o.objection}"`); addBullet(o.response, "→"); }); }
+      if (bc.landmines?.length) { addLabel(t("Landmines to Plant")); bc.landmines.forEach(x => addBullet(x)); }
+      if (bc.talkingPoints?.length) { addLabel(t("Quick Talking Points")); bc.talkingPoints.forEach(x => addBullet(x)); }
     }
 
     doc.save(`SpyAll-${report.competitor_name}.pdf`);
@@ -293,7 +295,7 @@ const Report = () => {
       <div className="min-h-screen bg-background">
         <SpyNavbar />
         <div className="container mx-auto px-4 py-16 text-center">
-          <p className="text-muted-foreground">Report not found</p>
+          <p className="text-muted-foreground">{t("Report not found")}</p>
         </div>
       </div>
     );
@@ -325,31 +327,27 @@ const Report = () => {
         <div className="flex flex-col sm:flex-row sm:items-center sm:justify-between gap-4 mb-6 sm:mb-8">
           <div className="min-w-0">
             <Button variant="ghost" size="sm" onClick={() => navigate("/dashboard")} className="mb-2 -ml-2 h-9">
-              <ArrowLeft className="w-4 h-4 mr-1" /> Back
-            </Button>
+              <ArrowLeft className="w-4 h-4 mr-1" />{t("Back")}</Button>
             <h1 className="font-display text-2xl sm:text-3xl font-bold text-foreground break-words">{report.competitor_name}</h1>
-            <p className="text-xs sm:text-sm text-muted-foreground mt-1 break-all">{report.competitor_url} • {new Date(report.created_at).toLocaleDateString()}</p>
+            <p className="text-xs sm:text-sm text-muted-foreground mt-1 break-all">{report.competitor_url} • {new Date(report.created_at).toLocaleDateString(locale)}</p>
           </div>
           <div className="flex items-center gap-2">
             <Button variant="outline" onClick={exportPdf} className="w-full sm:w-auto h-11 sm:h-10">
-              <Download className="w-4 h-4 mr-2" /> Download PDF
-            </Button>
+              <Download className="w-4 h-4 mr-2" />{t("Download PDF")}</Button>
           </div>
         </div>
 
         <Tabs defaultValue="report">
         <TabsList className="mb-5 w-full sm:w-auto">
-          <TabsTrigger value="report" className="flex-1 sm:flex-none">Intelligence Report</TabsTrigger>
-          <TabsTrigger value="battlecard" className="flex-1 sm:flex-none"><Swords className="w-4 h-4 mr-1.5" /> Sales Battlecard</TabsTrigger>
+          <TabsTrigger value="report" className="flex-1 sm:flex-none">{t("Intelligence Report")}</TabsTrigger>
+          <TabsTrigger value="battlecard" className="flex-1 sm:flex-none"><Swords className="w-4 h-4 mr-1.5" /> {t("Sales Battlecard")}</TabsTrigger>
         </TabsList>
         <TabsContent value="battlecard" className="space-y-5">
           {!bc ? (
-            <div className="glass-card rounded-xl p-6 text-center text-sm text-muted-foreground">
-              This report was created before battlecards existed. Run a new analysis to get one.
-            </div>
+            <div className="glass-card rounded-xl p-6 text-center text-sm text-muted-foreground">{t("This report was created before battlecards existed. Run a new analysis to get one.")}</div>
           ) : (<>
-            <SectionCard icon={Swords} title={`How to win against ${report.competitor_name}`} index={0}><List items={bc.howToWin} sym="→" /></SectionCard>
-            <SectionCard icon={ShieldAlert} title="Objection Handling" index={1}>
+            <SectionCard icon={Swords} title={t("How to win against {name}", { name: report.competitor_name })} index={0}><List items={bc.howToWin} sym="→" /></SectionCard>
+            <SectionCard icon={ShieldAlert} title={t("Objection Handling")} index={1}>
               <div className="space-y-4">{(bc.objections || []).map((o, i) => (
                 <div key={i} className="border-l-2 border-accent pl-3">
                   <p className="text-sm font-medium text-foreground">"{o.objection}"</p>
@@ -358,43 +356,43 @@ const Report = () => {
               ))}</div>
             </SectionCard>
             <div className="grid md:grid-cols-2 gap-5">
-              <SectionCard icon={Bomb} title="Landmines to Plant" index={2}><List items={bc.landmines} /></SectionCard>
-              <SectionCard icon={Mic} title="Quick Talking Points" index={3}><List items={bc.talkingPoints} /></SectionCard>
+              <SectionCard icon={Bomb} title={t("Landmines to Plant")} index={2}><List items={bc.landmines} /></SectionCard>
+              <SectionCard icon={Mic} title={t("Quick Talking Points")} index={3}><List items={bc.talkingPoints} /></SectionCard>
             </div>
           </>)}
         </TabsContent>
         <TabsContent value="report">
         {/* Report Sections */}
         <div className="space-y-5">
-          <SectionCard icon={Building2} title="Company Overview" index={0}>
+          <SectionCard icon={Building2} title={t("Company Overview")} index={0}>
             <p className="text-sm text-foreground mb-3">{a.companyOverview.description}</p>
-            <InfoRow label="Category" value={a.companyOverview.category} />
-            <InfoRow label="Target Market" value={a.companyOverview.targetMarket} />
-            <InfoRow label="Business Model" value={a.companyOverview.businessModel} />
+            <InfoRow label={t("Category")} value={a.companyOverview.category} />
+            <InfoRow label={t("Target Market")} value={a.companyOverview.targetMarket} />
+            <InfoRow label={t("Business Model")} value={a.companyOverview.businessModel} />
           </SectionCard>
 
-          <SectionCard icon={Target} title="Ideal Customer Profile" index={1}>
-            <InfoRow label="Company Size" value={a.icp.companySize} />
-            <InfoRow label="Target Industry" value={a.icp.targetIndustry} />
-            <InfoRow label="User Persona" value={a.icp.userPersona} />
+          <SectionCard icon={Target} title={t("Ideal Customer Profile")} index={1}>
+            <InfoRow label={t("Company Size")} value={a.icp.companySize} />
+            <InfoRow label={t("Target Industry")} value={a.icp.targetIndustry} />
+            <InfoRow label={t("User Persona")} value={a.icp.userPersona} />
             <div className="mt-3">
-              <span className="text-xs font-medium text-muted-foreground uppercase tracking-wide">Use Cases</span>
+              <span className="text-xs font-medium text-muted-foreground uppercase tracking-wide">{t("Use Cases")}</span>
               <div className="flex flex-wrap gap-2 mt-2">
                 {a.icp.useCases.map(uc => <Tag key={uc}>{uc}</Tag>)}
               </div>
             </div>
           </SectionCard>
 
-          <SectionCard icon={Package} title="Product Offering" index={2}>
+          <SectionCard icon={Package} title={t("Product Offering")} index={2}>
             <div className="space-y-3">
               <div>
-                <span className="text-xs font-medium text-muted-foreground uppercase tracking-wide">Key Features</span>
+                <span className="text-xs font-medium text-muted-foreground uppercase tracking-wide">{t("Key Features")}</span>
                 <div className="flex flex-wrap gap-2 mt-2">
                   {a.productOffering.features.map(f => <Tag key={f}>{f}</Tag>)}
                 </div>
               </div>
               <div>
-                <span className="text-xs font-medium text-muted-foreground uppercase tracking-wide">Value Propositions</span>
+                <span className="text-xs font-medium text-muted-foreground uppercase tracking-wide">{t("Value Propositions")}</span>
                 <ul className="mt-1.5 space-y-1">
                   {a.productOffering.valuePropositions.map(vp => (
                     <li key={vp} className="text-sm text-foreground flex items-start gap-2">
@@ -406,13 +404,13 @@ const Report = () => {
             </div>
           </SectionCard>
 
-          <SectionCard icon={DollarSign} title="Pricing Strategy" index={3}>
-            <InfoRow label="Pricing Model" value={a.pricingStrategy.model} />
-            <InfoRow label="Free Plan" value={a.pricingStrategy.freePlan} />
-            <InfoRow label="Enterprise" value={a.pricingStrategy.enterprise} />
+          <SectionCard icon={DollarSign} title={t("Pricing Strategy")} index={3}>
+            <InfoRow label={t("Pricing Model")} value={a.pricingStrategy.model} />
+            <InfoRow label={t("Free Plan")} value={a.pricingStrategy.freePlan} />
+            <InfoRow label={t("Enterprise")} value={a.pricingStrategy.enterprise} />
             {a.pricingStrategy.tiers.length > 0 && (
               <div className="mt-3">
-                <span className="text-xs font-medium text-muted-foreground uppercase tracking-wide">Tiers</span>
+                <span className="text-xs font-medium text-muted-foreground uppercase tracking-wide">{t("Tiers")}</span>
                 <div className="flex flex-wrap gap-2 mt-2">
                   {a.pricingStrategy.tiers.map(t => <Tag key={t}>{t}</Tag>)}
                 </div>
@@ -423,14 +421,14 @@ const Report = () => {
             )}
           </SectionCard>
 
-          <SectionCard icon={MessageSquare} title="Messaging & Positioning" index={4}>
-            <InfoRow label="Headline" value={a.messaging.headline} />
-            <InfoRow label="Core Value Proposition" value={a.messaging.valueProposition} />
-            <InfoRow label="Positioning" value={a.messaging.positioning} />
+          <SectionCard icon={MessageSquare} title={t("Messaging & Positioning")} index={4}>
+            <InfoRow label={t("Headline")} value={a.messaging.headline} />
+            <InfoRow label={t("Core Value Proposition")} value={a.messaging.valueProposition} />
+            <InfoRow label={t("Positioning")} value={a.messaging.positioning} />
           </SectionCard>
 
           <div className="grid md:grid-cols-2 gap-5">
-            <SectionCard icon={TrendingUp} title="Strengths" index={5}>
+            <SectionCard icon={TrendingUp} title={t("Strengths")} index={5}>
               <ul className="space-y-2">
                 {a.strengths.map(s => (
                   <li key={s} className="text-sm text-foreground flex items-start gap-2">
@@ -440,7 +438,7 @@ const Report = () => {
               </ul>
             </SectionCard>
 
-            <SectionCard icon={TrendingDown} title="Weaknesses" index={6}>
+            <SectionCard icon={TrendingDown} title={t("Weaknesses")} index={6}>
               <ul className="space-y-2">
                 {a.weaknesses.map(w => (
                   <li key={w} className="text-sm text-foreground flex items-start gap-2">
@@ -451,7 +449,7 @@ const Report = () => {
             </SectionCard>
           </div>
 
-          <SectionCard icon={Lightbulb} title="Strategic Insights" index={7}>
+          <SectionCard icon={Lightbulb} title={t("Strategic Insights")} index={7}>
             <ul className="space-y-3">
               {a.strategicInsights.map((insight, i) => (
                 <li key={i} className="text-sm text-foreground flex items-start gap-3">
@@ -465,16 +463,16 @@ const Report = () => {
           </SectionCard>
 
           {ds && (ds.pricingLimits?.length || ds.hiddenCosts?.length || ds.integrations?.length) ? (
-            <SectionCard icon={ScanSearch} title="Deep Scan: Pricing & Features" index={8}>
+            <SectionCard icon={ScanSearch} title={t("Deep Scan: Pricing & Features")} index={8}>
               {ds.pagesScanned?.length ? (
-                <div className="flex flex-wrap gap-2 mb-4">{ds.pagesScanned.map(p => <Tag key={p}>{p === "home" ? "Homepage" : `/${p}`}</Tag>)}</div>
+                <div className="flex flex-wrap gap-2 mb-4">{ds.pagesScanned.map(p => <Tag key={p}>{p === "home" ? t("Homepage") : `/${p}`}</Tag>)}</div>
               ) : null}
               <div className="grid md:grid-cols-2 gap-5">
-                {ds.pricingLimits?.length ? <div><span className="text-xs font-medium text-muted-foreground uppercase tracking-wide">Plan Limits</span><div className="mt-2"><List items={ds.pricingLimits} /></div></div> : null}
-                {ds.hiddenCosts?.length ? <div><span className="text-xs font-medium text-muted-foreground uppercase tracking-wide">Hidden Costs</span><div className="mt-2"><List items={ds.hiddenCosts} sym="!" /></div></div> : null}
+                {ds.pricingLimits?.length ? <div><span className="text-xs font-medium text-muted-foreground uppercase tracking-wide">{t("Plan Limits")}</span><div className="mt-2"><List items={ds.pricingLimits} /></div></div> : null}
+                {ds.hiddenCosts?.length ? <div><span className="text-xs font-medium text-muted-foreground uppercase tracking-wide">{t("Hidden Costs")}</span><div className="mt-2"><List items={ds.hiddenCosts} sym="!" /></div></div> : null}
               </div>
               {ds.integrations?.length ? (
-                <div className="mt-4"><span className="text-xs font-medium text-muted-foreground uppercase tracking-wide">Integrations</span>
+                <div className="mt-4"><span className="text-xs font-medium text-muted-foreground uppercase tracking-wide">{t("Integrations")}</span>
                   <div className="flex flex-wrap gap-2 mt-2">{ds.integrations.map(x => <Tag key={x}>{x}</Tag>)}</div></div>
               ) : null}
             </SectionCard>

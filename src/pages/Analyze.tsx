@@ -1,3 +1,4 @@
+import { useLanguage } from "@/hooks/useLanguage";
 import { useState, useEffect } from "react";
 import { useNavigate, useSearchParams, Link } from "react-router-dom";
 import { Button } from "@/components/ui/button";
@@ -10,6 +11,7 @@ import { Search, Loader2, Eye, Lock, Swords } from "lucide-react";
 import { motion } from "framer-motion";
 
 const Analyze = () => {
+  const { t } = useLanguage();
   const { user, loading: authLoading } = useAuth();
   const navigate = useNavigate();
   const [searchParams] = useSearchParams();
@@ -58,7 +60,7 @@ const Analyze = () => {
       return t.startsWith("http://") || t.startsWith("https://") ? t : `https://${t}`;
     };
     const finalUrl = norm(url);
-    if (mode === "compare" && !url2.trim()) { toast.error("Enter a second URL"); return; }
+    if (mode === "compare" && !url2.trim()) { toast.error(t("Enter a second URL")); return; }
 
     setAnalyzing(true);
 
@@ -68,13 +70,13 @@ const Analyze = () => {
       });
 
       if (error) throw error;
-      if (!data?.reportId) throw new Error("No report generated");
+      if (!data?.reportId) throw new Error(t("No report generated"));
 
-      toast.success("Analysis complete!");
+      toast.success(t("Analysis complete!"));
       navigate(`/report/${data.reportId}`);
     } catch (err: any) {
       console.error(err);
-      toast.error(err.message || "Analysis failed. Please try again.");
+      toast.error(err.message || t("Analysis failed. Please try again."));
     } finally {
       setAnalyzing(false);
     }
@@ -95,15 +97,13 @@ const Analyze = () => {
             <div className="w-14 h-14 rounded-2xl bg-primary flex items-center justify-center mx-auto mb-5">
               <Eye className="w-7 h-7 text-primary-foreground" />
             </div>
-            <h1 className="font-display text-2xl sm:text-3xl font-bold text-foreground">Analyze a Competitor</h1>
-            <p className="text-muted-foreground mt-2">
-              Enter a SaaS website URL to generate a competitive intelligence report
-            </p>
+            <h1 className="font-display text-2xl sm:text-3xl font-bold text-foreground">{t("Analyze a Competitor")}</h1>
+            <p className="text-muted-foreground mt-2">{t("Enter a SaaS website URL to generate a competitive intelligence report")}</p>
             {!hasPurchased && reportsRemaining !== null && (
               <div className="mt-3 inline-flex items-center gap-1.5 px-3 py-1 rounded-full bg-accent/10 border border-accent/20 text-sm text-accent font-medium">
                 {reportsRemaining > 0
-                  ? `${reportsRemaining} free report${reportsRemaining === 1 ? "" : "s"} remaining`
-                  : "No free reports remaining"}
+                  ? t(reportsRemaining === 1 ? "{count} free report remaining" : "{count} free reports remaining", { count: reportsRemaining })
+                  : t("No free reports remaining")}
               </div>
             )}
           </div>
@@ -114,7 +114,7 @@ const Analyze = () => {
                 {(["single", "compare"] as const).map((m) => (
                   <button key={m} type="button" onClick={() => setMode(m)} disabled={analyzing}
                     className={`h-10 rounded-md text-sm font-medium flex items-center justify-center gap-2 transition-colors ${mode === m ? "bg-background text-foreground shadow-sm" : "text-muted-foreground hover:text-foreground"}`}>
-                    {m === "single" ? <><Eye className="w-4 h-4" /> Single Report</> : <><Swords className="w-4 h-4" /> Battle Mode</>}
+                    {m === "single" ? <><Eye className="w-4 h-4" /> {t("Single Report")}</> : <><Swords className="w-4 h-4" /> {t("Battle Mode")}</>}
                   </button>
                 ))}
               </div>
@@ -137,17 +137,15 @@ const Analyze = () => {
                     onChange={(e) => setUrl2(e.target.value)} className="h-12 pl-10" required disabled={analyzing} />
                 </div>
               )}
-              <p className="text-xs text-muted-foreground text-center">
-                Deep scan includes homepage, /pricing, /features, /integrations and /product
-              </p>
+              <p className="text-xs text-muted-foreground text-center">{t("Deep scan includes homepage, /pricing, /features, /integrations and /product")}</p>
               <Button type="submit" className="w-full h-12 font-semibold" disabled={analyzing}>
                 {analyzing ? (
                   <>
                     <Loader2 className="w-4 h-4 mr-2 animate-spin" />
-                    {mode === "compare" ? "Running head-to-head analysis..." : "Analyzing competitor strategy..."}
+                    {mode === "compare" ? t("Running head-to-head analysis...") : t("Analyzing competitor strategy...")}
                   </>
                 ) : (
-                  mode === "compare" ? "Run Battle Analysis" : "Run Analysis"
+                  mode === "compare" ? t("Run Battle Analysis") : t("Run Analysis")
                 )}
               </Button>
             </form>
@@ -155,12 +153,10 @@ const Analyze = () => {
             <div className="text-center space-y-4">
               <div className="glass-card rounded-xl p-6 border border-accent/20">
                 <Lock className="w-8 h-8 text-muted-foreground mx-auto mb-3" />
-                <p className="text-foreground font-medium mb-1">Free limit reached</p>
-                <p className="text-sm text-muted-foreground mb-4">
-                  Unlock unlimited reports for a one-time payment of $12.99
-                </p>
+                <p className="text-foreground font-medium mb-1">{t("Free limit reached")}</p>
+                <p className="text-sm text-muted-foreground mb-4">{t("Unlock unlimited reports for a one-time payment of $12.99")}</p>
                 <Button asChild className="w-full">
-                  <Link to="/upgrade">Upgrade Now — $12.99</Link>
+                  <Link to="/upgrade">{t("Upgrade Now — $12.99")}</Link>
                 </Button>
               </div>
             </div>
@@ -174,9 +170,9 @@ const Analyze = () => {
             >
               <div className="inline-flex items-center gap-2 px-4 py-2 rounded-full bg-accent/10 border border-accent/20">
                 <div className="w-2 h-2 rounded-full bg-accent animate-pulse-glow" />
-                <span className="text-sm text-accent font-medium">Scraping & analyzing...</span>
+                <span className="text-sm text-accent font-medium">{t("Scraping & analyzing...")}</span>
               </div>
-              <p className="text-xs text-muted-foreground mt-3">{mode === "compare" ? "This may take 30-60 seconds" : "This may take 20-40 seconds"}</p>
+              <p className="text-xs text-muted-foreground mt-3">{mode === "compare" ? t("This may take 30-60 seconds") : t("This may take 20-40 seconds")}</p>
             </motion.div>
           )}
         </motion.div>

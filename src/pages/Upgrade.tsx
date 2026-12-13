@@ -1,3 +1,4 @@
+import { useLanguage } from "@/hooks/useLanguage";
 import { useState } from "react";
 import { Button } from "@/components/ui/button";
 import { SpyNavbar } from "@/components/SpyNavbar";
@@ -8,12 +9,13 @@ import { Check, Loader2, Zap } from "lucide-react";
 import { motion } from "framer-motion";
 
 const Upgrade = () => {
+  const { t } = useLanguage();
   const { user } = useAuth();
   const [loading, setLoading] = useState(false);
 
   const handlePurchase = async () => {
     if (!user) {
-      toast.error("Please log in first");
+      toast.error(t("Please log in first"));
       return;
     }
     setLoading(true);
@@ -24,7 +26,7 @@ const Upgrade = () => {
         window.open(data.url, "_blank");
       }
     } catch (err: any) {
-      toast.error(err.message || "Failed to start checkout");
+      toast.error(err.message || t("Failed to start checkout"));
     } finally {
       setLoading(false);
     }
@@ -43,24 +45,22 @@ const Upgrade = () => {
             <div className="w-14 h-14 rounded-2xl bg-accent/20 flex items-center justify-center mx-auto mb-5">
               <Zap className="w-7 h-7 text-accent" />
             </div>
-            <h1 className="font-display text-2xl sm:text-3xl font-bold text-foreground">Unlock Unlimited Access</h1>
-            <p className="text-muted-foreground mt-2">
-              You've used your 2 free reports. Upgrade to keep analyzing.
-            </p>
+            <h1 className="font-display text-2xl sm:text-3xl font-bold text-foreground">{t("Unlock Unlimited Access")}</h1>
+            <p className="text-muted-foreground mt-2">{t("You've used your 2 free reports. Upgrade to keep analyzing.")}</p>
           </div>
 
           <div className="glass-card rounded-2xl p-6 sm:p-8 border border-accent/30">
             <div className="flex items-baseline justify-center gap-1 mb-6">
               <span className="font-display text-5xl font-bold text-foreground">$12.99</span>
-              <span className="text-muted-foreground text-sm">one-time</span>
+              <span className="text-muted-foreground text-sm">{t("one-time")}</span>
             </div>
 
             <ul className="space-y-3 mb-8">
               {[
-                "Unlimited competitor reports",
-                "Full AI-powered analysis",
-                "PDF export included",
-                "Lifetime access",
+                t("Unlimited competitor reports"),
+                t("Full AI-powered analysis"),
+                t("PDF export included"),
+                t("Lifetime access"),
               ].map((feature) => (
                 <li key={feature} className="flex items-center gap-2 text-sm text-foreground">
                   <Check className="w-4 h-4 text-accent shrink-0" />
@@ -76,11 +76,9 @@ const Upgrade = () => {
             >
               {loading ? (
                 <>
-                  <Loader2 className="w-4 h-4 mr-2 animate-spin" />
-                  Opening checkout...
-                </>
+                  <Loader2 className="w-4 h-4 mr-2 animate-spin" />{t("Opening checkout...")}</>
               ) : (
-                "Buy Now — $12.99"
+                t("Buy Now — $12.99")
               )}
             </Button>
           </div>
