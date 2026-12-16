@@ -1,6 +1,7 @@
 import { afterEach, beforeEach, describe, expect, it } from "vitest";
 import { cleanup, fireEvent, render, screen } from "@testing-library/react";
-import { LanguageProvider, useLanguage } from "./useLanguage";
+import { LanguageProvider } from "@/components/LanguageProvider";
+import { useLanguage } from "./useLanguage";
 
 const Example = () => {
   const { language, toggleLanguage, t } = useLanguage();
